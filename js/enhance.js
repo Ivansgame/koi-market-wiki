@@ -216,8 +216,8 @@ function buildFolds(root, openId) {
       body.appendChild(n);
       n = next;
     }
-    // Sections with a flowchart start open; so does the one being linked to.
-    if (body.querySelector('.flow') || det.id === openId) det.open = true;
+    // Sections with a flowchart or a picture start open; so does the one being linked to.
+    if (body.querySelector('.flow, p.pic') || det.id === openId) det.open = true;
   }
   return h2s.length;
 }
