@@ -169,7 +169,7 @@ function buildCallouts(root) {
     p.insertAdjacentHTML('afterbegin', `<span class="ci">${kind === 'red' ? ICON.stop : kind === 'green' ? ICON.check : ICON.info}</span>`);
   });
   root.querySelectorAll('li').forEach((li) => {
-    if (li.closest('.flow, td')) return;
+    if (li.closest('.flow, td, .quick')) return;
     if (/^(never|do not|don['’]t)\b/i.test(txt(li))) li.classList.add('li-never');
   });
 }

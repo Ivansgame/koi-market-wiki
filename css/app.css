@@ -245,3 +245,4 @@ details.fold[open] > summary h2::before { content: '–'; background: var(--red)
 details.fold > summary:hover h2 { color: var(--red-dk); }
 .fold-body { padding: 0 0 18px; }
 .doc .fold-body > :first-child { margin-top: 0; }
+.quick li.li-never { color: #ffb3b8; }
