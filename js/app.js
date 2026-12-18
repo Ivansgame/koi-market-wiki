@@ -4,8 +4,10 @@ import * as G from './google.js';
 import { loadLibrary, imageUrl, clearCache } from './library.js';
 import { shortTitle } from './content.js';
 import { SearchIndex, snippet, tokenize } from './search.js';
+import { enhance } from './enhance.js';
+import { sectionIcon } from './icons.js';
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 const SETTINGS_KEY = 'kmw-settings';
 const main = document.getElementById('main');
 const toastEl = document.getElementById('toast');
@@ -327,6 +329,7 @@ function updateLoading() {
 function sectionCard(sec) {
   const n = pagesIn(sec).length + sec.files.length;
   return `<a class="sec-card" href="#/s/${esc(sec.slug)}">
+    <span class="sec-icon">${sectionIcon(sec.name)}</span>
     <span class="sec-num">${esc(sec.num)}</span>
     <span class="sec-name">${esc(sec.name)}${sec.restricted ? ' <span class="tag lock">Restricted</span>' : ''}</span>
     <span class="sec-blurb">${esc(SECTION_BLURBS[sec.name] || '')}</span>
@@ -439,6 +442,7 @@ async function viewPage(id, anchor) {
 
   // Per-section "Suggest" links.
   $$('.doc h2', main).forEach((h) => {
+    if (/^(in 30 seconds|the 30-second version|quick version|at a glance)/i.test(h.textContent.trim())) return;
     const t = p.toc.find((x) => x.id === h.id);
     const a = document.createElement('a');
     a.className = 'h-edit';
@@ -464,9 +468,26 @@ async function viewPage(id, anchor) {
     }
   });
 
+  const art = $('article.doc', main);
+  const { folded } = enhance(art, { openId: anchor });
+  if (folded) {
+    const bar = document.createElement('div');
+    bar.className = 'fold-bar';
+    bar.innerHTML = '<span class="muted small">Tap a section to open it.</span><button class="btn ghost sm" id="openall">Open all</button>';
+    art.prepend(bar);
+    $('#openall').addEventListener('click', (e) => {
+      const folds = $$('details.fold', art);
+      const open = !folds.every((d) => d.open);
+      folds.forEach((d) => (d.open = open));
+      e.target.textContent = open ? 'Close all' : 'Open all';
+    });
+  }
+
   if (anchor) {
     const el = document.getElementById(anchor);
     if (el) {
+      const fold = el.closest('details.fold');
+      if (fold) fold.open = true;
       el.scrollIntoView({ block: 'start' });
       el.classList.add('flash');
     }
