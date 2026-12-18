@@ -161,7 +161,9 @@ function buildCallouts(root) {
     let kind = '';
     if (/^(never|do not|don['’]t|warning|caution|danger|stop)\b/i.test(t)) kind = 'red';
     else if (/^(always|must)\b/i.test(t)) kind = 'green';
-    else if (p.firstElementChild?.tagName === 'STRONG' && p.firstChild === p.firstElementChild && /:\s*$/.test(p.firstElementChild.textContent)) kind = 'note';
+    else if (p.firstElementChild?.tagName === 'STRONG' && p.firstChild === p.firstElementChild && /:\s*$/.test(p.firstElementChild.textContent)) {
+      kind = /void|not covered|never|hold|warning/i.test(p.firstElementChild.textContent) ? 'red' : 'note';
+    }
     if (!kind) return;
     p.classList.add('callout', kind);
     p.insertAdjacentHTML('afterbegin', `<span class="ci">${kind === 'red' ? ICON.stop : kind === 'green' ? ICON.check : ICON.info}</span>`);
