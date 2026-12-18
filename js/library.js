@@ -7,7 +7,7 @@ import { HIDDEN_FOLDERS, RESTRICTED_FOLDERS } from './config.js';
 const DOC = 'application/vnd.google-apps.document';
 const FOLDER = 'application/vnd.google-apps.folder';
 const SHORTCUT = 'application/vnd.google-apps.shortcut';
-const PARSER_VERSION = 3; // bump to re-parse every cached Doc after changing content.js
+const PARSER_VERSION = 4; // bump to re-parse every cached Doc after changing content.js
 
 /* ---------- tiny IndexedDB cache ---------- */
 let dbp = null;

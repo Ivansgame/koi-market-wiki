@@ -94,7 +94,7 @@ export function parseDoc(rawHtml, file) {
     }
     if (tag === 'IMG') {
       const s = node.getAttribute('src') || '';
-      if (!/^https:\/\//.test(s)) return null;
+      if (!/^https:\/\//.test(s) && !/^data:image\/(png|jpe?g|gif|webp);base64,/i.test(s)) return null;
       el.setAttribute('src', s);
       el.setAttribute('alt', node.getAttribute('alt') || '');
       el.setAttribute('loading', 'lazy');
