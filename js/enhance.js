@@ -134,7 +134,20 @@ function buildMedia(root) {
     const p = img.parentElement;
     if (txt(p)) return;
     p.classList.add('pic');
-    img.addEventListener('click', () => window.open(img.src, '_blank', 'noopener'));
+    img.title = 'Tap to enlarge';
+    img.addEventListener('click', () => {
+      const box = document.createElement('div');
+      box.className = 'lightbox';
+      box.innerHTML = '<button class="lb-close" aria-label="Close">×</button>';
+      const big = document.createElement('img');
+      big.src = img.src;
+      big.alt = img.alt || '';
+      box.appendChild(big);
+      const close = () => box.remove();
+      box.addEventListener('click', (e) => { if (e.target !== big) close(); });
+      document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); } });
+      document.body.appendChild(box);
+    });
   });
 }
 

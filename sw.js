@@ -1,5 +1,5 @@
 // Keeps the app shell available offline. Wiki pages are cached separately (IndexedDB) by the app.
-const CACHE = 'kmw-shell-v5';
+const CACHE = 'kmw-shell-v6';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/config.js', 'js/google.js', 'js/library.js', 'js/content.js', 'js/search.js', 'js/enhance.js', 'js/icons.js', 'manifest.webmanifest', 'icons/badge.png', 'icons/wiki-red-192.png'];
 
 self.addEventListener('install', (e) => {

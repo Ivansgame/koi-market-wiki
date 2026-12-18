@@ -246,3 +246,8 @@ details.fold > summary:hover h2 { color: var(--red-dk); }
 .fold-body { padding: 0 0 18px; }
 .doc .fold-body > :first-child { margin-top: 0; }
 .quick li.li-never { color: #ffb3b8; }
+.lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.92); overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 56px 8px 24px; -webkit-overflow-scrolling: touch; }
+.lightbox img { width: 100%; max-width: 1400px; height: auto; border-radius: 6px; background: #fff; }
+@media (max-width: 720px) { .lightbox { align-items: flex-start; } .lightbox img { width: 200%; max-width: none; } .lightbox { justify-content: flex-start; } }
+.lb-close { position: fixed; top: 10px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #E3000F; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+.doc p.pic img { width: 100%; }
