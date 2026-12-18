@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+  <rect width="1000" height="600" fill="#fff"/>
+  <rect width="1000" height="70" fill="#111"/><rect y="70" width="1000" height="5" fill="#E3000F"/>
+  <text class="c" x="40" y="47" font-size="34" font-weight="800" fill="#fff" letter-spacing="1">AFTER THE OPENING: EXPECT THE NITRITE SPIKE</text>
+  <!-- axes -->
+  <g transform="translate(90,110)">
+    <rect x="0" y="0" width="560" height="320" fill="#fafaf9"/>
+    <line x1="0" y1="320" x2="560" y2="320" stroke="#111" stroke-width="4"/>
+    <line x1="0" y1="0" x2="0" y2="320" stroke="#111" stroke-width="4"/>
+    <g class="c" font-size="22" font-weight="800" fill="#111" text-anchor="middle">
+      <text x="0" y="352">OPENING</text><text x="140" y="352">WEEK 1</text><text x="280" y="352">WEEK 2</text><text x="420" y="352">WEEK 3</text><text x="560" y="352">WEEK 4</text>
+    </g>
+    <g stroke="#ddd" stroke-width="2"><line x1="140" y1="0" x2="140" y2="320"/><line x1="280" y1="0" x2="280" y2="320"/><line x1="420" y1="0" x2="420" y2="320"/></g>
+    <text class="c" x="-14" y="325" font-size="20" font-weight="800" fill="#111" text-anchor="end">0</text>
+    <!-- ammonia -->
+    <path d="M0 315 C50 300 80 120 140 110 C200 100 230 300 300 316 L560 318" stroke="#e0a12b" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <!-- nitrite -->
+    <path d="M0 318 C90 316 130 280 180 180 C220 90 270 60 310 90 C360 130 390 300 450 316 L560 318" stroke="#E3000F" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <!-- 2-week test marker -->
+    <line x1="280" y1="-8" x2="280" y2="320" stroke="#111" stroke-width="3" stroke-dasharray="8 6"/>
+    <rect x="198" y="-26" width="164" height="34" rx="6" fill="#111"/>
+    <text class="c" x="280" y="-2" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">2-WEEK TEST</text>
+    <text x="440" y="300" font-size="18" fill="#2e7d32" font-weight="700">both back to 0</text>
+  </g>
+  <!-- legend + actions -->
+  <g transform="translate(700,110)">
+    <rect x="0" y="0" width="16" height="16" rx="3" fill="#e0a12b" y="6"/><text class="c" x="28" y="20" font-size="24" font-weight="800">AMMONIA rises first</text>
+    <rect x="0" y="40" width="16" height="16" rx="3" fill="#E3000F"/><text class="c" x="28" y="56" font-size="24" font-weight="800">NITRITE follows</text>
+    <text x="0" y="100" font-size="19" font-weight="700" fill="#111">While either reads above 0:</text>
+    <text x="0" y="130" font-size="19" fill="#222">• Feed lightly, or not at all</text>
+    <text x="0" y="158" font-size="19" fill="#222">• 10–20% water change with</text>
+    <text x="16" y="182" font-size="19" fill="#222">dechlorinator if it climbs</text>
+    <text x="0" y="210" font-size="19" fill="#222">• Call us if a fish gasps</text>
+    <text x="16" y="234" font-size="19" fill="#222">at the surface</text>
+    <rect x="0" y="262" width="250" height="62" rx="8" fill="#fff1f1" stroke="#E3000F" stroke-width="3"/>
+    <text x="14" y="288" font-size="17" fill="#7a0008" font-weight="700">Still nitrite at 2 weeks?</text>
+    <text x="14" y="311" font-size="17" fill="#7a0008">Test again a week later.</text>
+  </g>
+  <text x="90" y="520" font-size="20" fill="#333">Why: the filter lost most of its bacteria over winter. Until they rebuild, ammonia and then nitrite rise</text>
+  <text x="90" y="546" font-size="20" fill="#333">even with light feeding. Tell the guest it is normal before it happens.</text>
+  <text x="90" y="578" font-size="16" fill="#888">Typical pattern, not to scale.</text>
+</svg>

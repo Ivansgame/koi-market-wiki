@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="690" viewBox="0 0 1000 690">
+  <rect width="1000" height="690" fill="#fff"/>
+  <rect x="0" y="0" width="1000" height="70" fill="#111"/>
+  <rect x="0" y="70" width="1000" height="5" fill="#E3000F"/>
+  <text class="c" x="40" y="47" font-size="34" font-weight="800" fill="#fff" letter-spacing="1">WHEN TO OPEN: THE THERMOMETER DECIDES</text>
+
+  <!-- thermometer -->
+  <g transform="translate(70,100)">
+    <rect x="22" y="0" width="56" height="420" rx="28" fill="#f2f2f1" stroke="#111" stroke-width="5"/>
+    <!-- bands, bottom to top -->
+    <rect x="31" y="330" width="38" height="84" fill="#24476b"/>
+    <rect x="31" y="250" width="38" height="80" fill="#5b93b8"/>
+    <rect x="31" y="170" width="38" height="80" fill="#2e9e5b"/>
+    <rect x="31" y="90"  width="38" height="80" fill="#e0a12b"/>
+    <rect x="31" y="14"  width="38" height="76" rx="0" fill="#E3000F"/>
+    <path d="M31 30 a19 19 0 0 1 38 0 v-16 h-38z" fill="#f2f2f1"/>
+    <circle cx="50" cy="465" r="48" fill="#24476b" stroke="#111" stroke-width="5"/>
+    <rect x="31" y="400" width="38" height="40" fill="#24476b"/>
+    <!-- ticks -->
+    <g stroke="#111" stroke-width="4">
+      <line x1="78" y1="330" x2="98" y2="330"/><line x1="78" y1="250" x2="98" y2="250"/>
+      <line x1="78" y1="170" x2="98" y2="170"/><line x1="78" y1="90" x2="98" y2="90"/>
+    </g>
+    <g class="c" font-size="26" font-weight="800" fill="#111">
+      <text x="104" y="339">45°F</text><text x="104" y="259">50°F</text>
+      <text x="104" y="179">55°F</text><text x="104" y="99">60°F</text>
+    </g>
+  </g>
+
+  <!-- band labels -->
+  <g transform="translate(260,0)">
+    <!-- above 60 -->
+    <rect x="0" y="114" width="700" height="72" rx="10" fill="#fff1f1" stroke="#E3000F" stroke-width="3"/>
+    <text class="c" x="20" y="146" font-size="26" font-weight="800" fill="#b8000c">ABOVE 60°F · IMMUNE SYSTEM WORKING</text>
+    <text x="20" y="173" font-size="20" fill="#222">Normal staple food. New koi OK, after quarantine.</text>
+    <!-- 55-60 -->
+    <rect x="0" y="194" width="700" height="72" rx="10" fill="#fdf5e6" stroke="#e0a12b" stroke-width="3"/>
+    <text class="c" x="20" y="226" font-size="26" font-weight="800" fill="#9a6a10">55–60°F · ACTIVE, STILL VULNERABLE</text>
+    <text x="20" y="253" font-size="20" fill="#222">Two-week water test. Watch closely; treat early.</text>
+    <!-- 50-55 OPEN -->
+    <rect x="0" y="274" width="700" height="72" rx="10" fill="#2e9e5b"/>
+    <text class="c" x="20" y="306" font-size="28" font-weight="800" fill="#fff">50–55°F FOR A WEEK · OPEN NOW</text>
+    <text x="20" y="333" font-size="20" fill="#fff" font-weight="600">Restart the system, add bacteria, start light feeding.</text>
+    <!-- 45-50 -->
+    <rect x="0" y="354" width="700" height="72" rx="10" fill="#eef4f8" stroke="#5b93b8" stroke-width="3"/>
+    <text class="c" x="20" y="386" font-size="26" font-weight="800" fill="#2d5f82">45–50°F · STARTING TO STIR</text>
+    <text x="20" y="413" font-size="20" fill="#222">Debris removal can start. No feeding.</text>
+    <!-- below 45 -->
+    <rect x="0" y="434" width="700" height="72" rx="10" fill="#e8edf3" stroke="#24476b" stroke-width="3"/>
+    <text class="c" x="20" y="466" font-size="26" font-weight="800" fill="#24476b">BELOW 45°F · DORMANT</text>
+    <text x="20" y="493" font-size="20" fill="#222">Wait. Keep the hole in the ice open. No feeding.</text>
+  </g>
+  <text x="40" y="668" font-size="19" fill="#555">Take the reading at mid-depth, in the morning, away from the waterfall. Log it on the Jobber visit.</text>
+</svg>

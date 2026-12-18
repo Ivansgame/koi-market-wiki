@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+  <defs>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3dc"/><stop offset="1" stop-color="#2f6e8f"/></linearGradient>
+    <g id="koi"><path d="M0 0 c14 -12 44 -12 58 0 l16 -10 v20 l-16 -10 c-14 12 -44 12 -58 0z" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M14 -6 q10 -4 18 2 q-6 8 -18 4z" fill="#E3000F"/><circle cx="8" cy="-1" r="2" fill="#111"/></g>
+  </defs>
+  <rect width="1000" height="560" fill="#fff"/>
+  <rect width="1000" height="70" fill="#111"/><rect y="70" width="1000" height="5" fill="#E3000F"/>
+  <text class="c" x="40" y="47" font-size="34" font-weight="800" fill="#fff" letter-spacing="1">WHERE TO TAKE THE WATER TEMPERATURE</text>
+  <!-- sky + sun -->
+  <circle cx="110" cy="140" r="30" fill="#f6c343"/>
+  <g stroke="#f6c343" stroke-width="5" stroke-linecap="round"><line x1="110" y1="92" x2="110" y2="80"/><line x1="62" y1="140" x2="50" y2="140"/><line x1="76" y1="106" x2="67" y2="97"/><line x1="144" y1="106" x2="153" y2="97"/></g>
+  <text class="c" x="155" y="150" font-size="24" font-weight="800" fill="#111">MORNING</text>
+  <!-- ground -->
+  <path d="M0 230 H1000 V560 H0z" fill="#d9c8a9"/>
+  <!-- pond bowl -->
+  <path d="M60 230 Q90 470 330 480 H640 Q800 470 840 230z" fill="url(#w)" stroke="#111" stroke-width="5"/>
+  <path d="M60 230 H840" stroke="#e6f3f9" stroke-width="4"/>
+  <!-- waterfall on right -->
+  <path d="M840 230 L840 170 L960 170 L960 230z" fill="#9b8f80" stroke="#111" stroke-width="4"/>
+  <path d="M840 172 C820 190 822 215 812 234" stroke="#e6f3f9" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <g fill="#fff"><circle cx="800" cy="240" r="6"/><circle cx="785" cy="246" r="4"/><circle cx="815" cy="250" r="5"/><circle cx="772" cy="238" r="3"/></g>
+  <!-- no zone -->
+  <path d="M700 236 Q760 300 835 300" stroke="#E3000F" stroke-width="4" fill="none" stroke-dasharray="10 8"/>
+  <g transform="translate(760,290)"><circle r="22" fill="#fff" stroke="#E3000F" stroke-width="5"/><line x1="-14" y1="-14" x2="14" y2="14" stroke="#E3000F" stroke-width="5"/></g>
+  <rect x="560" y="150" width="255" height="40" rx="8" fill="#E3000F"/>
+  <text class="c" x="687" y="178" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">NOT NEAR THE WATERFALL</text>
+  <!-- thermometer probe at mid depth -->
+  <line x1="330" y1="150" x2="330" y2="355" stroke="#111" stroke-width="4" stroke-dasharray="2 0"/>
+  <rect x="300" y="110" width="60" height="44" rx="8" fill="#111"/>
+  <text class="c" x="330" y="141" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">50°F</text>
+  <circle cx="330" cy="358" r="12" fill="#E3000F" stroke="#111" stroke-width="3"/>
+  <!-- depth bracket -->
+  <g stroke="#fff" stroke-width="3" fill="none"><path d="M400 236 h18 v116 h-18"/><path d="M400 358 h18 v112 h-18"/></g>
+  <text class="c" x="430" y="300" font-size="24" font-weight="800" fill="#fff">MID-DEPTH</text>
+  <text x="430" y="324" font-size="18" fill="#fff">halfway down</text>
+  <!-- koi -->
+  <use href="#koi" transform="translate(150,420)"/>
+  <use href="#koi" transform="translate(560,445) scale(-1,1)"/>
+  <!-- footer -->
+  <rect x="40" y="500" width="920" height="44" rx="8" fill="#111"/>
+  <text x="60" y="529" font-size="20" fill="#fff" font-weight="600">Log the reading on the Jobber visit, before any water change.</text>
+</svg>
