@@ -1,8 +1,12 @@
 // Koi Market Wiki: team-wide settings. Everyone gets these; Settings can override them per device.
+// Old sign-in client (Ivan's personal Google Cloud project, External/Testing: only listed
+// test users could sign in). Devices that saved it are moved to DEFAULTS.clientId on load.
+export const RETIRED_CLIENT_IDS = ['903768935571-pk18qlsegs7v7a9ia3srrgidlcj34qcs.apps.googleusercontent.com'];
+
 export const DEFAULTS = {
-  // Same Google OAuth client as KMC Tech Status (same github.io origin). The Google Drive API
-  // must be turned on in that Google Cloud project (see SETUP.md).
-  clientId: '903768935571-pk18qlsegs7v7a9ia3srrgidlcj34qcs.apps.googleusercontent.com',
+  // Same Google OAuth client as KMC Tech Status: Google Cloud project "KMC Team Apps"
+  // (kmc-team-apps) in the koimarket.com org, Internal, so any koimarket.com account can sign in.
+  clientId: '1078461198215-dug5jodil40b56gqq5kcuhi2adqe9tq4.apps.googleusercontent.com',
   // The "00 KOI MARKET WIKI" folder in the Operations Hub. Its Google Docs are the master copy.
   rootFolderId: '1u6o2PVycdv9OqJPLsUL_kgFwfSUOu2aa',
   // Where "Report an issue" goes.

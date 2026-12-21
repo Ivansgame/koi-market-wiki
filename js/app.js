@@ -1,5 +1,5 @@
 // Koi Market Wiki: screens and actions.
-import { DEFAULTS, SECTION_BLURBS, QUICK_PICKS } from './config.js';
+import { DEFAULTS, RETIRED_CLIENT_IDS, SECTION_BLURBS, QUICK_PICKS } from './config.js';
 import * as G from './google.js';
 import { loadLibrary, imageUrl, clearCache } from './library.js';
 import { shortTitle } from './content.js';
@@ -38,6 +38,11 @@ const state = {
 };
 
 /* ---------- storage ---------- */
+// A saved client id from the retired Google Cloud project is swapped for the current one.
+function liveClientId(id) {
+  return !id || RETIRED_CLIENT_IDS.includes(id) ? DEFAULTS.clientId : id;
+}
+
 function loadSettings() {
   let s = {};
   try {
@@ -45,7 +50,7 @@ function loadSettings() {
   } catch {
     /* ignore */
   }
-  return { clientId: s.clientId || DEFAULTS.clientId, rootFolderId: s.rootFolderId || DEFAULTS.rootFolderId };
+  return { clientId: liveClientId(s.clientId), rootFolderId: s.rootFolderId || DEFAULTS.rootFolderId };
 }
 function saveSettings() {
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));

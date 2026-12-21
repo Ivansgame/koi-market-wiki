@@ -28,11 +28,11 @@
 "Suggest an edit" opens the Google Doc. Commenters automatically land in Suggesting mode.
 
 ## One-time setup (Ivan)
-1. **Turn on the Google Drive API** in the Google Cloud project that holds the KMC Tech Status
-   OAuth client (client `903768935571-…`): Google Cloud console → APIs & Services → Library →
-   *Google Drive API* → Enable.
-2. **OAuth consent screen**: if it's set to *Internal* (koimarket.com only), nothing else is needed.
-   If it's *External*, add the scope `https://www.googleapis.com/auth/drive.readonly`.
+1. Sign-in uses the Google Cloud project **KMC Team Apps** (`kmc-team-apps`), owned by
+   ivan@koimarket.com inside the koimarket.com organization (client `1078461198215-…`). The Google
+   Drive and Sheets APIs are on, and the audience is **Internal**, so every koimarket.com account can
+   sign in with no test-user list. (The old project `kmc-tech-status` under a personal Gmail is retired.)
+2. Accounts outside koimarket.com can't sign in to an Internal app.
 3. The client's *Authorized JavaScript origins* already include `https://ivansgame.github.io`
    (same as the tech app), so no change there.
 4. **Share** `00 KOI MARKET WIKI` with staff as **Commenter**; give section owners **Editor** on their section folder.
