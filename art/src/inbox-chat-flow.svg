@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" font-family="Inter, DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#E3000F"/></marker>
+    <g id="phone"><rect x="0" y="0" width="150" height="250" rx="18" fill="#fff" stroke="#111" stroke-width="4"/><rect x="58" y="10" width="34" height="6" rx="3" fill="#111"/></g>
+  </defs>
+  <rect width="1000" height="600" fill="#fff"/>
+  <rect width="1000" height="70" fill="#111"/><rect y="70" width="1000" height="5" fill="#E3000F"/>
+  <text x="40" y="47" font-size="32" font-weight="800" fill="#fff" letter-spacing="1">HOW A WEBSITE CHAT REACHES US</text>
+
+  <!-- 1: green button -->
+  <g transform="translate(25,100)">
+    <circle cx="22" cy="22" r="20" fill="#111"/><text x="22" y="30" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">1</text>
+    <use href="#phone" x="30" y="50"/>
+    <rect x="45" y="80" width="120" height="14" rx="4" fill="#eee"/><rect x="45" y="102" width="90" height="10" rx="4" fill="#eee"/>
+    <rect x="45" y="122" width="120" height="70" rx="6" fill="#bfe0ee"/>
+    <rect x="70" y="250" width="100" height="32" rx="16" fill="#1f9d55" stroke="#111" stroke-width="2"/>
+    <text x="120" y="271" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Chat with us</text>
+    <text x="105" y="335" text-anchor="middle" font-size="17" font-weight="800" fill="#111">Shopper taps the</text>
+    <text x="105" y="357" text-anchor="middle" font-size="17" font-weight="800" fill="#111">green button</text>
+  </g>
+  <line x1="232" y1="260" x2="262" y2="260" stroke="#E3000F" stroke-width="6" marker-end="url(#ar)"/>
+
+  <!-- 2: panel with 4 options -->
+  <g transform="translate(270,100)">
+    <circle cx="22" cy="22" r="20" fill="#111"/><text x="22" y="30" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">2</text>
+    <use href="#phone" x="30" y="50"/>
+    <text x="45" y="90" font-size="9.5" font-weight="800" fill="#111">CHAT WITH KOI MARKET</text>
+    <rect x="45" y="102" width="120" height="30" rx="4" fill="#fff" stroke="#E3000F" stroke-width="3"/>
+    <text x="51" y="122" font-size="9.2" font-weight="800" fill="#E3000F">Live chat with our team</text>
+    <rect x="45" y="140" width="120" height="26" rx="4" fill="#f2f2f2"/><text x="53" y="157" font-size="10.5" font-weight="600" fill="#111">WhatsApp Chat</text>
+    <rect x="45" y="172" width="120" height="26" rx="4" fill="#f2f2f2"/><text x="53" y="189" font-size="10.5" font-weight="600" fill="#111">Call (516) 809-6771</text>
+    <rect x="45" y="204" width="120" height="26" rx="4" fill="#f2f2f2"/><text x="53" y="221" font-size="10.5" font-weight="600" fill="#111">Email the Team</text>
+    <text x="105" y="335" text-anchor="middle" font-size="17" font-weight="800" fill="#111">Picks "Live chat"</text>
+    <text x="105" y="357" text-anchor="middle" font-size="15" font-weight="600" fill="#444">(the other 3 still work)</text>
+  </g>
+  <line x1="477" y1="260" x2="507" y2="260" stroke="#E3000F" stroke-width="6" marker-end="url(#ar)"/>
+
+  <!-- 3: name + email -->
+  <g transform="translate(515,100)">
+    <circle cx="22" cy="22" r="20" fill="#111"/><text x="22" y="30" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">3</text>
+    <use href="#phone" x="30" y="50"/>
+    <text x="45" y="92" font-size="12" font-weight="800" fill="#111">Hi there!</text>
+    <rect x="45" y="104" width="120" height="24" rx="4" fill="#fff" stroke="#111" stroke-width="2"/><text x="52" y="120" font-size="10" fill="#666">Name</text>
+    <rect x="45" y="136" width="120" height="24" rx="4" fill="#fff" stroke="#111" stroke-width="2"/><text x="52" y="152" font-size="10" fill="#666">Email</text>
+    <rect x="45" y="170" width="12" height="12" fill="#fff" stroke="#111" stroke-width="2"/><path d="M47 176 l3 3 l6 -7" stroke="#E3000F" stroke-width="2.5" fill="none"/>
+    <text x="62" y="181" font-size="9.5" fill="#111">Email me promotions</text>
+    <rect x="45" y="198" width="120" height="28" rx="14" fill="#111"/><text x="105" y="217" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Start chat</text>
+    <text x="105" y="335" text-anchor="middle" font-size="17" font-weight="800" fill="#111">Gives name + email</text>
+    <text x="105" y="357" text-anchor="middle" font-size="15" font-weight="600" fill="#444">= a Shopify customer</text>
+  </g>
+  <line x1="722" y1="260" x2="752" y2="260" stroke="#E3000F" stroke-width="6" marker-end="url(#ar)"/>
+
+  <!-- 4: Inbox to Ivan -->
+  <g transform="translate(760,100)">
+    <circle cx="22" cy="22" r="20" fill="#111"/><text x="22" y="30" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">4</text>
+    <rect x="30" y="60" width="185" height="120" rx="8" fill="#fff" stroke="#111" stroke-width="4"/>
+    <rect x="30" y="60" width="185" height="28" rx="8" fill="#111"/><rect x="30" y="80" width="185" height="8" fill="#111"/>
+    <text x="45" y="80" font-size="13" font-weight="800" fill="#fff">SHOPIFY INBOX</text>
+    <rect x="45" y="100" width="110" height="18" rx="9" fill="#eee"/><rect x="85" y="126" width="115" height="18" rx="9" fill="#E3000F"/>
+    <rect x="45" y="152" width="90" height="18" rx="9" fill="#eee"/>
+    <rect x="45" y="200" width="70" height="95" rx="10" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="80" cy="248" r="14" fill="#E3000F"/><text x="80" y="254" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">!</text>
+    <rect x="130" y="210" width="80" height="56" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><path d="M130 210 l40 30 l40 -30" fill="none" stroke="#111" stroke-width="3"/>
+    <text x="122" y="335" text-anchor="middle" font-size="17" font-weight="800" fill="#111">Lands in Inbox</text>
+    <text x="122" y="357" text-anchor="middle" font-size="15" font-weight="600" fill="#444">Phone app + email alert</text>
+  </g>
+
+  <!-- hours band -->
+  <rect x="25" y="490" width="950" height="84" rx="8" fill="#f5f5f5" stroke="#111" stroke-width="3"/>
+  <rect x="25" y="490" width="12" height="84" fill="#E3000F"/>
+  <text x="58" y="523" font-size="20" font-weight="800" fill="#111">CHAT HOURS: MON–FRI, 10 AM–6 PM ET</text>
+  <text x="58" y="553" font-size="16" font-weight="600" fill="#444">After hours and weekends the chat still opens, shows an away message, and we reply the next business day.</text>
+</svg>
