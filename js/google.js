@@ -142,3 +142,8 @@ export async function exportDocHtml(settings, id) {
 export async function downloadBlob(settings, id) {
   return gfetch(settings, `${DRIVE}/files/${id}?alt=media&supportsAllDrives=true`, 'blob');
 }
+
+/** A Google Sheet as CSV (first tab). */
+export async function exportSheetCsv(settings, id) {
+  return gfetch(settings, `${DRIVE}/files/${id}/export?mimeType=text%2Fcsv`, 'text');
+}

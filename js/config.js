@@ -58,3 +58,11 @@ export const SYNONYMS = {
 
 // Home-page quick picks: tap to search.
 export const QUICK_PICKS = ['HubSpot', 'Jobber', 'Shopify', 'Koi IMS', 'Asana', 'Warranty', 'Returns', 'Water testing', 'Quarantine', 'Spring opening'];
+
+// Private usage log (see js/usage.js). Events go to an Apps Script owned by Ivan that appends them
+// to a sheet only Ivan can open. Only the owner sees the Usage page.
+export const USAGE_CFG = {
+  url: '', // Apps Script web app URL, filled in after deployment
+  sheetId: '1fFqe05NFlMhgKtd6sW3NikOikGk8G7qCwhPEwS1mkW4',
+  owner: 'ivan@koimarket.com',
+};

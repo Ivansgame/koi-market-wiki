@@ -6,8 +6,10 @@ import { shortTitle } from './content.js';
 import { SearchIndex, snippet, tokenize } from './search.js';
 import { enhance } from './enhance.js';
 import { sectionIcon } from './icons.js';
+import { initUsage, track, isOwner } from './usage.js';
+import { viewUsage } from './usageView.js';
 
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 const SETTINGS_KEY = 'kmw-settings';
 const main = document.getElementById('main');
 const toastEl = document.getElementById('toast');
@@ -22,6 +24,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
 window.addEventListener('appinstalled', () => {
   installEvent = null;
   toast('Koi Market Wiki installed');
+  track('install');
   renderHeader();
 });
 
@@ -105,6 +108,7 @@ function renderHeader() {
         prodSec && tab(`#/s/${prodSec.slug}`, 'Products', route.name === 'section' && route.arg === prodSec.slug),
         servSec && tab(`#/s/${servSec.slug}`, 'Service', route.name === 'section' && route.arg === servSec.slug),
         tab('#/guide', 'Guide', route.name === 'guide'),
+        isOwner(state.user?.email) && tab('#/usage', 'Usage', route.name === 'usage'),
         tab('#/settings', 'Settings', route.name === 'settings'),
       ]
         .filter(Boolean)
@@ -152,6 +156,7 @@ function render() {
   if (r.name === 'page') return viewPage(r.arg, r.anchor);
   if (r.name === 'search') return viewSearch(r.q);
   if (r.name === 'settings') return viewSettings();
+  if (r.name === 'usage' && isOwner(state.user?.email)) return viewUsage(main, { settings: state.settings, lib: state.lib, me: state.user.email, pageName, sectionById });
   return viewHome();
 }
 window.addEventListener('hashchange', () => {
@@ -182,8 +187,13 @@ async function load() {
       state.loading = { done, total, label };
       if (!state.lib) updateLoading();
     });
+    const first = !state.lib;
     state.lib = lib;
     buildIndex();
+    if (state.user && first) {
+      initUsage({ email: state.user.email, name: state.user.name, version: VERSION });
+      track('open', { detail: `${lib.pages.length} pages` });
+    }
     state.loading = null;
     render();
   } catch (e) {
@@ -219,7 +229,10 @@ function mountSearch(input, box) {
   const go = (it) => {
     close();
     input.blur();
-    if (it.kind === 'all') location.hash = `#/search?q=${encodeURIComponent(input.value.trim())}`;
+    const q = input.value.trim();
+    logSearch(q);
+    if (it.kind !== 'all') track('search_click', { detail: q, section: it.item.area, page: it.item.docTitle + (it.item.heading ? ` › ${it.item.heading}` : ''), pageId: it.item.docId || it.item.file?.id || '' });
+    if (it.kind === 'all') location.hash = `#/search?q=${encodeURIComponent(q)}`;
     else if (it.kind === 'file') window.open(it.item.file.webViewLink, '_blank', 'noopener');
     else location.hash = `#/p/${it.item.docId}${it.item.anchor ? `/${it.item.anchor}` : ''}`;
   };
@@ -228,6 +241,8 @@ function mountSearch(input, box) {
     if (!q || !state.index) return close();
     const res = groupTop(state.index.search(q, 60), 3, 8);
     items = [...res, { kind: 'all' }];
+    clearTimeout(logT);
+    logT = setTimeout(() => logSearch(q), 1500);
     let lastArea = '';
     box.innerHTML =
       (res.length
@@ -246,6 +261,7 @@ function mountSearch(input, box) {
     box.hidden = false;
   };
   let t;
+  let logT;
   input.addEventListener('input', () => {
     sel = -1;
     clearTimeout(t);
@@ -272,6 +288,16 @@ function mountSearch(input, box) {
     if (b) go(items[Number(b.dataset.i)]);
   });
   input.addEventListener('blur', () => setTimeout(close, 120));
+}
+
+/** Log a search once per session per query, with how many pages matched. */
+const loggedSearches = new Set();
+function logSearch(q) {
+  const k = String(q || '').trim().toLowerCase();
+  if (k.length < 2 || loggedSearches.has(k) || !state.index) return;
+  loggedSearches.add(k);
+  const pages = new Set(state.index.search(k, 200).map((r) => r.item.docId || r.item.key));
+  track('search', { detail: k, results: pages.size });
 }
 
 /** Keep at most `perDoc` hits per page and `max` overall, then group by area in first-seen order. */
@@ -397,6 +423,7 @@ function viewSection(sl) {
         .join('')}</div>`;
     })
     .join('');
+  track('view_section', { section: sec.name });
   main.innerHTML = `<div class="crumbs"><a href="#/sections">Sections</a></div>
     <h2 class="h-page">${esc(sec.name)}${sec.restricted ? ' <span class="tag lock">Restricted</span>' : ''}</h2>
     <p class="muted">${esc(SECTION_BLURBS[sec.name] || '')}</p>
@@ -417,6 +444,7 @@ async function viewPage(id, anchor) {
   const p = pageById(id);
   if (!p) return notFound();
   const sec = sectionById(p.sectionId);
+  track('view_page', { section: sec?.name || '', page: pageName(p), pageId: p.id, detail: anchor || '' });
   const meta = [
     p.meta.owner && `<span><b>Owner</b> ${esc(p.meta.owner)}</span>`,
     p.meta['last reviewed'] && `<span><b>Reviewed</b> ${esc(p.meta['last reviewed'])}</span>`,
@@ -431,8 +459,8 @@ async function viewPage(id, anchor) {
     <h2 class="h-page">${esc(pageName(p))}</h2>
     <div class="meta">${meta}</div>
     <div class="actions">
-      <a class="btn red sm" href="${docEditUrl(p)}" target="_blank" rel="noopener">✎ Suggest an edit</a>
-      <a class="btn ghost sm" href="${esc(reportUrl(p))}">Report an issue</a>
+      <a class="btn red sm" href="${docEditUrl(p)}" target="_blank" rel="noopener" data-track="suggest_edit">✎ Suggest an edit</a>
+      <a class="btn ghost sm" href="${esc(reportUrl(p))}" data-track="report_issue">Report an issue</a>
     </div>
     <p class="how muted small">Spot something wrong? <b>Suggest an edit</b> opens this page's Google Doc. Your change shows as a suggestion and goes live once ${esc(p.meta.owner || 'the page owner')} approves it.</p>
     <div class="page-wrap">
@@ -450,6 +478,8 @@ async function viewPage(id, anchor) {
     a.target = '_blank';
     a.rel = 'noopener';
     a.textContent = 'Suggest edit';
+    a.dataset.track = 'suggest_edit';
+    a.dataset.detail = h.textContent.trim();
     a.title = 'Suggest a change to this section';
     h.appendChild(a);
   });
@@ -468,6 +498,7 @@ async function viewPage(id, anchor) {
     }
   });
 
+  state.cur = { section: sec?.name || '', page: pageName(p), pageId: p.id };
   const art = $('article.doc', main);
   const { folded } = enhance(art, { openId: anchor });
   if (folded) {
@@ -508,6 +539,7 @@ async function viewPage(id, anchor) {
 
 function viewSearch(q) {
   const res = q.trim() ? state.index.search(q, 200) : [];
+  logSearch(q);
   const words = tokenize(q);
   const byArea = new Map();
   const seen = new Map();
@@ -626,6 +658,8 @@ function viewGuide() {
       <tr><td>Page owner</td><td>Approve or reject suggestions; edit their section</td></tr>
       <tr><td>Admin (Ivan)</td><td>Everything, including assigning owners</td></tr>
     </table></div>
+    <h3>What the wiki records</h3>
+    <p>To make the wiki better, it records which pages you open, what you search for, and whether you use the app or a browser. Only Ivan can see this. It is used to find missing topics and fix pages people struggle with, never to grade anyone.</p>
     <h3>Questions</h3>
     <p>Post in ${esc(DEFAULTS.feedbackSlack)} on Slack or email ${esc(DEFAULTS.feedbackEmail)}.</p>
   </div>`;
@@ -636,6 +670,11 @@ function notFound() {
 }
 
 /* ---------- boot ---------- */
+main.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-track]');
+  if (!a) return;
+  track(a.dataset.track, { ...(parseRoute().name === 'page' ? state.cur : {}), detail: a.dataset.detail || '' });
+});
 mountSearch($('#hdr-q'), $('#hdr-dd'));
 G.restoreToken();
 render();
