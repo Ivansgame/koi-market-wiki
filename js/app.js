@@ -9,10 +9,11 @@ import { sectionIcon } from './icons.js';
 import { initUsage, track, isOwner } from './usage.js';
 import { viewUsage } from './usageView.js';
 
-const VERSION = '0.3.0';
+const VERSION = '0.4.0'; // shown in the header; bump with CACHE in sw.js on every release
 const SETTINGS_KEY = 'kmw-settings';
 const main = document.getElementById('main');
 const toastEl = document.getElementById('toast');
+document.getElementById('ver').textContent = `v${VERSION}`;
 
 let installEvent = null;
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -599,6 +600,7 @@ function viewSettings() {
         <button class="btn ghost sm" id="clear">Clear saved pages</button>
         <button class="btn ghost sm" id="signout">Sign out</button>
       </div>
+      <p class="muted small">Missing an update? <a href="#/guide">See how to refresh</a>.</p>
     </div>
     <details class="card"><summary><b>Advanced</b> (Ivan only)</summary>
       <label>Google OAuth Client ID<input id="cid" value="${esc(s.clientId)}"></label>
@@ -647,6 +649,14 @@ function viewGuide() {
       <li><b>Android:</b> open it in Chrome, tap ⋮, then <b>Install app</b> (or Add to Home screen).</li>
       <li><b>Mac:</b> in Safari choose File › <b>Add to Dock</b>; in Chrome use the install icon in the address bar.</li>
       <li><b>Windows / Chromebook:</b> in Chrome or Edge use the install icon in the address bar.</li>
+    </ul>
+    <h3>Don't see an update?</h3>
+    <p>You have wiki <b>v${VERSION}</b>. The number is always next to the Koi Market Wiki name at the top, so you can compare it with a teammate's.</p>
+    <ul>
+      <li><b>Windows / Chromebook:</b> press <b>Ctrl + Shift + R</b>.</li>
+      <li><b>Mac:</b> press <b>Cmd + Shift + R</b> in Chrome, or <b>Cmd + Option + R</b> in Safari.</li>
+      <li><b>Phone or tablet:</b> close the wiki completely, then open it again.</li>
+      <li>A new version can take about 10 minutes to reach everyone. If yours is still old, wait and try again.</li>
     </ul>
     <h3>Improving the wiki (controlled editing)</h3>
     <p>Everyone can help keep the wiki right, but nothing changes without an owner's OK.</p>
